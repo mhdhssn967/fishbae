@@ -87,7 +87,7 @@ const Fish = () => {
 
       // Update wake particles
       const particles = particlesRef.current;
-      const spawnChance = 0.3 + Math.abs(vx) * 0.15;
+      const spawnChance = 0.6 + Math.abs(vx) * 0.25; // Increased spawn chance for thicker trail
       if (Math.random() < spawnChance) {
         const p = particles.find(p => !p.active);
         if (p) {
@@ -95,7 +95,7 @@ const Fish = () => {
           // Spawn right under the main body
           p.x = state.x + (Math.random() * 20 - 10);
           p.y = (window.innerHeight * 0.8 - (height / 2)) + height * 0.45 + (Math.random() * 10 - 5); 
-          p.size = 10 + Math.random() * 10;
+          p.size = 15 + Math.random() * 15; // Increased starting size
           p.life = 1.0;
           // Slower particle velocity
           p.vx = -vx * 0.2 + (Math.random() - 0.5) * 1.5;
@@ -108,8 +108,8 @@ const Fish = () => {
         if (p.active) {
           p.x += p.vx;
           p.y += p.vy;
-          p.life -= 0.02; // fade out slower
-          p.size += 0.4;  // expand slower
+          p.life -= 0.015; // Fade out slower so the trail is longer
+          p.size += 0.6;  // Expand slightly faster as they rise
           
           if (p.life <= 0) {
             p.active = false;
@@ -160,9 +160,9 @@ const Fish = () => {
               position: 'absolute',
               left: 0, top: 0,
               borderRadius: '50%',
-              border: '2px solid rgba(255, 255, 255, 0.4)',
-              background: 'rgba(255, 255, 255, 0.1)',
-              boxShadow: '0 0 8px rgba(255,255,255,0.2)',
+              border: '2px solid rgba(255, 255, 255, 0.8)', // Much more visible border
+              background: 'rgba(255, 255, 255, 0.3)', // Whiter inside
+              boxShadow: '0 0 12px rgba(255,255,255,0.6)', // Stronger glow effect
               display: 'none',
               pointerEvents: 'none',
               // Add a subtle blur for a more underwater feel

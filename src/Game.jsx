@@ -15,16 +15,16 @@ const Game = () => {
         pointerEvents: 'none',
         zIndex: 101,
         backgroundImage: 'url(/water_caustics.png)',
-        backgroundSize: '1500px',
-        opacity: 0.15, // Very transparent to preserve fish/stone quality
-        mixBlendMode: 'screen', // Screen blend mode adds a nice bright glassy surface effect
-        animation: 'scrollSurfaceTop 12s linear infinite',
+        backgroundSize: '1000px',
+        opacity: 0.4, // Increased opacity so it's more visible
+        mixBlendMode: 'overlay', // Overlay blends better with the bright fish without washing it out
+        animation: 'scrollSurfaceTop 6s linear infinite', // Sped up the animation
       }} />
 
       <style>{`
         @keyframes scrollSurfaceTop {
           from { background-position: 0 0; }
-          to { background-position: 0 1500px; }
+          to { background-position: 0 1000px; }
         }
       `}</style>
     </div>
